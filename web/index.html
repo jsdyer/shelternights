@@ -1,40 +1,28 @@
-<!doctype html>
-<html lang="en-CA" data-theme="forest">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="{{DESCRIPTION}}">
-  <title>{{TITLE}} · CoolCode</title>
-  <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./app.mjs"></script>
-  {{VISIT_COUNTER}}
-</head>
-<body data-tool-id="{{TOOL_ID}}">
-  <a class="skip" href="#main">Skip to content</a>
-  <header><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="{{SOURCE_URL}}">Source &amp; instructions ↗</a></header>
-  <main id="main">
-    <h1>{{TITLE}}</h1>
-    <p class="intro">{{DESCRIPTION}}</p>
-    {{COMMITMENTS}}
-    <section aria-labelledby="example-title">
-      <h2 id="example-title">Remove duplicate lines</h2>
-      <p>Edit the city names or paste your own list, one item per line. The first copy of each line keeps its place.</p>
-      <p id="status" role="status" aria-live="polite">3 unique lines. 1 duplicate removed.</p>
-      <div class="panels">
-        <div><label for="input">Original lines</label><textarea id="input" rows="5" maxlength="100000" spellcheck="false" placeholder="Paste one item per line">Halifax
-Langley
-Halifax
-Vancouver</textarea></div>
-        <div><label for="output">Cleaned lines</label><textarea id="output" rows="5" readonly spellcheck="false">Halifax
-Langley
-Vancouver</textarea></div>
-      </div>
-      <div class="actions"><button id="sample" type="button">Restore example</button><button id="clear" type="button">Clear</button><button id="copy" type="button" hidden>Copy result</button></div>
-      <noscript><p>This tool needs JavaScript to process your text. The source is available above.</p></noscript>
-    </section>
-    <!-- common-use-links -->
-    <aside aria-label="Privacy"><strong>Stays on your device.</strong> The browser processes your text in this tab. Reloading clears it.</aside>
-  </main>
-  <footer>Part of <a href="https://coolcode.ca/">the CoolCode collection</a>. {{ISSUE_LINK}}</footer>
-</body>
-</html>
+<!doctype html><html lang="en-CA" data-theme="cobalt"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer">
+<meta name="description" content="{{DESCRIPTION}}"><title>Toronto shelter occupancy and warming centres on cold nights · CoolCode</title>
+<link rel="icon" type="image/svg+xml" href="./icon.svg"><link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.mjs"></script>{{VISIT_COUNTER}}</head><body data-tool-id="{{TOOL_ID}}">
+<a class="skip" href="#main">Skip to content</a><header class="top"><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="#sources">Sources &amp; methods ↓</a></header>
+<main id="main"><div class="intro"><div><div class="eyebrow">Toronto / Overnight services</div><h1>{{TITLE}}</h1><p>See how often warming centres and shelters filled up. Pick a night to check its temperature and reported capacity.</p>{{COMMITMENTS}}</div>
+<label class="arch">Saved edition<select id="capture"></select></label></div><p id="error" role="alert" class="error" hidden></p>
+<noscript>Enable JavaScript to explore the saved records, or open the original sources below.</noscript>
+<div class="controls"><label>Service<select id="kind"></select></label><label>Sector<select id="sector"></select></label><label>Program model<select id="model"></select></label><label>Overnight low<select id="temp"><option value="all">All nights</option><option value="0">Below 0°C</option><option value="-10">Below −10°C</option><option value="warm">0°C or warmer</option></select></label></div>
+<div class="links"><button id="warm">Warming centres</button><button id="family">Family shelter rooms</button><button id="youth">Youth shelter beds</button></div>
+<section class="box night"><div class="line"><div><div id="subtitle" class="eyebrow">Loading the archive…</div><h2 id="headline"></h2></div><label>July to June<select id="season"></select></label></div>
+<p id="definition"></p><div class="legend"><span>Below 90%</span><span>90% to under 100%</span><span>At or above capacity</span></div>
+<div id="calendar"></div><p class="muted">Pick a marked night. An empty cell has no qualifying return. Only program records with positive combined capacity enter the denominator.</p>
+<div id="panel" aria-live="polite"><div class="line"><h3 id="day"></h3><span id="cold"></span></div><div id="meter"></div><p id="total"></p><p id="contrast"></p></div></section>
+<section class="box"><h2>Compare seasons</h2><p>Apply one temperature range to every season. Incomplete seasons may have fewer cold nights. The earliest records start in January 2021.</p><div id="compare"></div></section>
+<details class="box"><summary>Selected season’s daily records</summary><div class="scroll"><table><thead><tr><th>Date</th><th>Low °C</th><th>Occupied</th><th>Capacity</th><th>Programs</th></tr></thead><tbody id="rows"></tbody></table></div></details>
+<div class="links"><a id="permalink" href="#">Link to this selection</a><a id="download" download>Edition data (JSON)</a><button class="primary" id="csv">Download CSV</button></div><!-- common-use-links -->
+<small>Last successful source check <span id="checked"></span> UTC. The edition selector keeps each changed dataset. To share a snapshot, copy the selection link.</small>
+<section class="method" id="sources"><h2>How to read a night</h2>
+<p>This archive cannot show live availability, turnaways, or the total number of people experiencing homelessness. The <a href="https://open.toronto.ca/dataset/daily-shelter-overnight-service-occupancy-capacity/">City of Toronto’s program file</a> records active overnight programs as of 4 a.m. Weekend and holiday updates may arrive later.</p>
+<p>Match OCCUPANCY_DATE, OVERNIGHT_SERVICE_TYPE, CAPACITY_TYPE, SECTOR and PROGRAM_MODEL. Within a single unit, divide the sum of OCCUPIED_BEDS or OCCUPIED_ROOMS by the matching CAPACITY_ACTUAL_BED or CAPACITY_ACTUAL_ROOM total. Funded capacity is a different quantity.</p>
+<p>The <a href="https://www.toronto.ca/city-government/data-research-maps/research-reports/housing-and-homelessness-research-and-reports/shelter-census/">daily summary</a> can differ. On December 22, 2026, it showed 83 occupied warming spaces out of 83. The program file showed 83 out of 143 in the first capture. See program IDs 17931, 19073 and 19093. This comparison uses the program file throughout. The reason for that difference is unresolved.</p>
+<p>Weather comes from <a id="wx" href="https://api.weather.gc.ca/collections/climate-hourly">Environment and Climate Change Canada’s hourly observations</a> at Toronto City Centre (6158359). Each low uses the eight hourly readings from 9 p.m. to 4 a.m. local standard time ending on the reported date. It is a city weather comparison, independent of individual opening times and daylight saving time. One missing reading excludes the low from temperature filters. The all-nights view includes those records.</p>
+<p>Contains information licensed under the <a href="https://open.toronto.ca/open-data-licence/">Open Government Licence – Toronto</a> and the <a href="https://open.canada.ca/en/open-government-licence-canada">Open Government Licence – Canada</a>. Data are adapted independently. The JSON index links compressed annual files relative to the data folder.</p>
+<div class="links"><a href="/weatherarchive/">Weather Archive</a><a href="/erhours/">ER Hours</a></div>
+<h3>Privacy</h3><p>Search and selections stay in this tab. A shared link contains the selected public record. No account or personal information is required.</p></section></main>
+<footer class="end"><span>By Jeffrey Dyer</span><a href="{{SOURCE_URL}}">Source &amp; setup</a>{{ISSUE_LINK}}</footer></body></html>

@@ -1,16 +1,25 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "shelternights",
+  "title": "Shelter Nights",
+  "description": "Find Toronto nights when warming centres or shelters filled up. Compare use on cold nights by season, service, sector and capacity type.",
+  "category": "explorers",
+  "tags": [
+    "Toronto",
+    "warming centre",
+    "overnight shelter",
+    "homelessness",
+    "weather",
+    "capacity",
+    "winter",
+    "rooms"
+  ],
+  "icon": "landmark",
+  "url": "/shelternights/",
+  "source": "https://github.com/jsdyer/shelternights",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "mode": "snapshot",
+    "detail": "Toronto reports daily service occupancy. Environment and Climate Change Canada supplies hourly temperatures at Toronto City Centre."
   }
 }

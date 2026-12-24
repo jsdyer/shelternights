@@ -1,0 +1,7 @@
+{
+  "city": "https://ckan0.cf.opendata.inter.prod-toronto.ca/api/3/action/package_show?id=daily-shelter-overnight-service-occupancy-capacity",
+  "climate": "https://api.weather.gc.ca/collections/climate-hourly/items?CLIMATE_IDENTIFIER=6158359&LOCAL_YEAR={year}&limit=10000&f=csv",
+  "station": "6158359",
+  "start": 2021,
+  "summary": "https://www.toronto.ca/city-government/data-research-maps/research-reports/housing-and-homelessness-research-and-reports/shelter-census/"
+}
