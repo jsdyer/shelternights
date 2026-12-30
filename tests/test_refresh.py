@@ -26,3 +26,18 @@ class PublicRecords(unittest.TestCase):
         self.assertIsNone(refresh.minimum({},'2026-01-03'))
     def test_bad_download(self):
         with self.assertRaises(ValueError):refresh.city(b'empty')
+
+    def test_december_example_sources(self):
+        import csv,gzip
+        with (history.OUT/'warming-centres-2026-12-22.csv').open(newline='') as f:
+            records=list(csv.DictReader(f))
+        self.assertEqual([(r['PROGRAM_ID'],r['OCCUPIED_BEDS'],r['CAPACITY_ACTUAL_BED']) for r in records],
+                         [('17931','16','59'),('19073','17','22'),('19093','50','62')])
+        self.assertTrue(all(r['OCCUPANCY_DATE']=='2026-12-22' and
+                            r['OVERNIGHT_SERVICE_TYPE']=='Warming Centre' for r in records))
+        edition=json.loads((history.OUT/'archive/2026-12-24-1939aa21a78e1d4e.json').read_bytes())
+        self.assertEqual(edition['summaryRows']['2026-12-22'],[83,83])
+        data=json.loads(gzip.decompress((history.OUT/edition['files']['2026']).read_bytes()))
+        groups=data['2026-12-22'][1]
+        rows=[v for key,v in groups.items() if key.startswith('BED|Warming Centre|')]
+        self.assertEqual(list(map(sum,zip(*rows))),[83,143,3])

@@ -4,23 +4,59 @@
 <link rel="icon" type="image/svg+xml" href="./icon.svg"><link rel="stylesheet" href="./style.css">
 <script type="module" src="./app.mjs"></script>{{VISIT_COUNTER}}</head><body data-tool-id="{{TOOL_ID}}">
 <a class="skip" href="#main">Skip to content</a><header class="top"><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="#sources">Sources &amp; methods ↓</a></header>
-<main id="main"><div class="intro"><div><div class="eyebrow">Toronto / Overnight services</div><h1>{{TITLE}}</h1><p>See how often warming centres and shelters filled up. Pick a night to check its temperature and reported capacity.</p>{{COMMITMENTS}}</div>
-<label class="arch">Saved edition<select id="capture"></select></label></div><p id="error" role="alert" class="error" hidden></p>
+<main id="main"><div class="intro"><div><div class="eyebrow">Toronto / Overnight services</div><h1>{{TITLE}}</h1><p>Explore past occupancy. <a href="https://www.toronto.ca/community-people/housing-shelter/homeless-help/toronto-warming-centres/">Check Toronto’s warming centre updates</a>.</p>{{COMMITMENTS}}</div>
+</div><p id="error" role="alert" class="error" hidden></p>
 <noscript>Enable JavaScript to explore the saved records, or open the original sources below.</noscript>
-<div class="controls"><label>Service<select id="kind"></select></label><label>Sector<select id="sector"></select></label><label>Program model<select id="model"></select></label><label>Overnight low<select id="temp"><option value="all">All nights</option><option value="0">Below 0°C</option><option value="-10">Below −10°C</option><option value="warm">0°C or warmer</option></select></label></div>
-<div class="links"><button id="warm">Warming centres</button><button id="family">Family shelter rooms</button><button id="youth">Youth shelter beds</button></div>
-<section class="box night"><div class="line"><div><div id="subtitle" class="eyebrow">Loading the archive…</div><h2 id="headline"></h2></div><label>July to June<select id="season"></select></label></div>
+<section class="box night">
+<div class="controls primary-controls"><label>Service<select id="kind"></select></label><label>July to June<select id="season"></select></label><label>Reported night<select id="pick"></select></label></div>
+<div id="panel" tabindex="-1" aria-live="polite" aria-atomic="true" hidden>
+<div class="line"><h2 id="day"></h2><span id="cold"></span></div>
+<p id="scope"></p>
+<div class="counts">
+<div><h3>Program file</h3><p id="total"></p><div id="meter" aria-hidden="true"></div><p class="muted" id="programs"></p></div>
+<div id="city"><h3>City daily summary</h3><p id="contrast"></p><div id="city-meter" aria-hidden="true"></div><p class="muted" id="city-caption"></p></div>
+</div>
+<p class="caution">These counts cannot tell you whether a centre was taking guests or has space now.</p>
+<p id="difference"></p>
+</div>
+<p id="empty" role="status" hidden>No nights match these filters. Try another season or temperature range.</p>
+<details id="why" class="why"><summary>How Toronto counts warming centre spaces</summary>
+<p>Toronto Shelter and Support Services explained its warming centre reporting on December 29, 2026. Open Data draws directly from the shelter bed database. As a centre winds down, staff may still be updating which beds are in service.</p>
+<p>The <a href="https://www.toronto.ca/city-government/data-research-maps/research-reports/housing-and-homelessness-research-and-reports/shelter-census/">City daily summary</a> sets capacity according to each centre’s admission status.</p>
+<dl>
+<dt>Inactive</dt><dd>The site is closed. Its capacity is zero.</dd>
+<dt>Admitting</dt><dd>The City counts the full site capacity, even if staff have yet to activate all beds in the database.</dd>
+<dt>Occupancy</dt><dd>The activation criteria no longer apply and new admissions have ended. Guests can remain while staff arrange shelter referrals. The City counts only the guests still there as capacity.</dd>
+</dl>
+<p>The summary also adds overnight guests in overflow areas to both occupancy and capacity. The program file excludes these areas because they lack sleeping spaces. These rules explain why the reports can differ. The figures alone cannot establish an individual site’s status, the number of overflow guests or the cause of a specific difference.</p>
+</details>
+<div class="controls filters"><label class="arch">Saved edition<select id="capture"></select></label><label>Sector<select id="sector"></select></label><label>Program model<select id="model"></select></label><label>Overnight low<select id="temp"><option value="all">All nights</option><option value="0">Below 0°C</option><option value="-10">Below −10°C</option><option value="warm">0°C or warmer</option></select></label></div>
+<div class="links"><button id="example">Compare Dec 22, 2026</button><button id="warm">Warming centres</button><button id="family">Family shelter rooms</button><button id="youth">Youth shelter beds</button></div>
+<div id="subtitle" class="eyebrow">Loading the archive…</div><h2 id="headline"></h2>
 <p id="definition"></p><div class="legend"><span>Below 90%</span><span>90% to under 100%</span><span>At or above capacity</span></div>
-<div id="calendar"></div><p class="muted">Pick a marked night. An empty cell has no qualifying return. Only program records with positive combined capacity enter the denominator.</p>
-<div id="panel" aria-live="polite"><div class="line"><h3 id="day"></h3><span id="cold"></span></div><div id="meter"></div><p id="total"></p><p id="contrast"></p></div></section>
-<section class="box"><h2>Compare seasons</h2><p>Apply one temperature range to every season. Incomplete seasons may have fewer cold nights. The earliest records start in January 2021.</p><div id="compare"></div></section>
-<details class="box"><summary>Selected season’s daily records</summary><div class="scroll"><table><thead><tr><th>Date</th><th>Low °C</th><th>Occupied</th><th>Capacity</th><th>Programs</th></tr></thead><tbody id="rows"></tbody></table></div></details>
+<div id="calendar"></div><p class="muted">Pick a marked night. An empty cell has no qualifying return. Only nights with positive combined program capacity enter the comparison.</p>
+</section>
+<section class="box"><h2>Compare seasons</h2><p>These counts use the program file alone. Apply one temperature range to every season. Incomplete seasons may have fewer cold nights. The earliest records start in January 2021.</p><div id="compare"></div></section>
+<details class="box"><summary>Selected season’s daily records</summary><p id="table-note"></p><div class="scroll" tabindex="0" role="region" aria-label="Daily figures"><table aria-describedby="table-note"><thead><tr><th scope="col">Date</th><th scope="col">Low °C</th><th scope="col">Program occupied</th><th scope="col">Program capacity</th><th scope="col">Programs</th><th scope="col" class="city-column">City occupied</th><th scope="col" class="city-column">City capacity</th></tr></thead><tbody id="rows"></tbody></table></div></details>
 <div class="links"><a id="permalink" href="#">Link to this selection</a><a id="download" download>Edition data (JSON)</a><button class="primary" id="csv">Download CSV</button></div><!-- common-use-links -->
 <small>Last successful source check <span id="checked"></span> UTC. The edition selector keeps each changed dataset. To share a snapshot, copy the selection link.</small>
 <section class="method" id="sources"><h2>How to read a night</h2>
-<p>This archive cannot show live availability, turnaways, or the total number of people experiencing homelessness. The <a href="https://open.toronto.ca/dataset/daily-shelter-overnight-service-occupancy-capacity/">City of Toronto’s program file</a> records active overnight programs as of 4 a.m. Weekend and holiday updates may arrive later.</p>
+<h3>December 22, 2026 · Warming centres</h3>
+<p>Both reports counted 83 occupied spaces. Toronto’s program records totalled 143 beds, while the <a href="./data/archive/2026-12-24-1939aa21a78e1d4e.json">daily summary saved on December 24</a> listed 83 spaces as capacity. The difference of 60 tells us nothing about how many more people could enter.</p>
+<table class="example">
+<caption>Program file · December 22, 2026</caption>
+<thead><tr><th scope="col">Program ID</th><th scope="col">Occupied</th><th scope="col">Actual capacity</th></tr></thead>
+<tbody>
+<tr><th scope="row">17931</th><td>16</td><td>59</td></tr>
+<tr><th scope="row">19073</th><td>17</td><td>22</td></tr>
+<tr><th scope="row">19093</th><td>50</td><td>62</td></tr>
+</tbody>
+<tfoot><tr><th scope="row">Total</th><td>83</td><td>143</td></tr></tfoot></table>
+<p><a href="./data/warming-centres-2026-12-22.csv" download>Download the three City rows (CSV)</a> saved December 30, 2026. The City’s <a href="https://www.toronto.ca/city-government/data-research-maps/research-reports/housing-and-homelessness-research-and-reports/shelter-census/">daily page</a> shows a rolling set of dates. The saved summary retains the two figures for warming centres.</p>
+<h3>What the chart counts</h3>
+<p>This archive cannot show live availability, turnaways, or the total number of people experiencing homelessness. The <a href="https://open.toronto.ca/dataset/daily-shelter-overnight-service-occupancy-capacity/">City of Toronto’s program file</a> reflects the shelter management database at 4 a.m. Weekend and holiday updates may arrive later.</p>
 <p>Match OCCUPANCY_DATE, OVERNIGHT_SERVICE_TYPE, CAPACITY_TYPE, SECTOR and PROGRAM_MODEL. Within a single unit, divide the sum of OCCUPIED_BEDS or OCCUPIED_ROOMS by the matching CAPACITY_ACTUAL_BED or CAPACITY_ACTUAL_ROOM total. Funded capacity is a different quantity.</p>
-<p>The <a href="https://www.toronto.ca/city-government/data-research-maps/research-reports/housing-and-homelessness-research-and-reports/shelter-census/">daily summary</a> can differ. On December 22, 2026, it showed 83 occupied warming spaces out of 83. The program file showed 83 out of 143 in the first capture. See program IDs 17931, 19073 and 19093. This comparison uses the program file throughout. The reason for that difference is unresolved.</p>
+<p>The calendar and season comparisons count nights when total occupancy met or exceeded actual program capacity. City summary figures are shown separately for all warming centres together, with no sector or model filters. A missing summary means the selected edition has no matching figures. Earlier saved figures remain in later editions unless the City republishes them.</p>
 <p>Weather comes from <a id="wx" href="https://api.weather.gc.ca/collections/climate-hourly">Environment and Climate Change Canada’s hourly observations</a> at Toronto City Centre (6158359). Each low uses the eight hourly readings from 9 p.m. to 4 a.m. local standard time ending on the reported date. It is a city weather comparison, independent of individual opening times and daylight saving time. One missing reading excludes the low from temperature filters. The all-nights view includes those records.</p>
 <p>Contains information licensed under the <a href="https://open.toronto.ca/open-data-licence/">Open Government Licence – Toronto</a> and the <a href="https://open.canada.ca/en/open-government-licence-canada">Open Government Licence – Canada</a>. Data are adapted independently. The JSON index links compressed annual files relative to the data folder.</p>
 <div class="links"><a href="/weatherarchive/">Weather Archive</a><a href="/erhours/">ER Hours</a></div>

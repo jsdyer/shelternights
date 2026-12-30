@@ -1,7 +1,7 @@
 {
   "id": "shelternights",
   "title": "Shelter Nights",
-  "description": "Find Toronto nights when warming centres or shelters filled up. Compare use on cold nights by season, service, sector and capacity type.",
+  "description": "Compare reported occupancy and capacity at Toronto warming centres and shelters by night, service and temperature. Historical records only.",
   "category": "explorers",
   "tags": [
     "Toronto",
