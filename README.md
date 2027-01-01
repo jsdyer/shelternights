@@ -6,6 +6,8 @@
 Choose Compare Dec 22, 2026. Toronto’s warming centre program file shows 83 occupied beds out of 143. The daily summary shows 83 occupied spaces out of 83. A centre can close to new guests while people stay for referrals. Neither count shows live availability. Compare winters using the program file and one temperature range.
 <!-- /coolcode:guide -->
 
+As of December 30, 2026, Toronto did not publish a site-by-site activation history or overnight overflow counts. The program rows alone cannot reproduce the summary capacity. [Compare 83 and 143 on December 22](https://coolcode.ca/field-notes/toronto-warming-centres-83/#missing-inputs).
+
 ## Data and interpretation
 
 The [City of Toronto daily files](https://open.toronto.ca/dataset/daily-shelter-overnight-service-occupancy-capacity/) contain program records from 2021. The annual files store [overnight minimum, groups] for each day with [occupied, actual, programs] by unit, service, sector and model. Each group uses a single unit. At capacity means occupied is at least actual and actual is positive. These are snapshots. Availability and turnaways cannot be inferred. Only the program file feeds the calendar and season comparisons. Environment and Climate Change Canada station 6158359 supplies eight hourly readings at 21 through 04 LST. Missing values exclude a night only when filtering for temperature.
